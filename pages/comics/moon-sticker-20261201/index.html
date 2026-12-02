@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Moon Sticker</title>
+<style>
+  :root {
+    --bg: #f6f1e7; --paper: #fffdf8; --ink: #2b2622; --muted: #6f655b;
+    --line: #e2d8c8; --word: #ffe08a; --word-ink: #4a3500;
+    --mina: #2f7d4f; --theo: #2e62b8; --max: #a86b00; --park: #c0561f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 18px/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  header { text-align: center; padding: 32px 16px 8px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 6vw, 46px); margin: 0; letter-spacing: .5px; }
+  .sub { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 16px; }
+  .panel { display: grid; grid-template-columns: 3fr 2fr; gap: 0; background: var(--paper);
+    border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; margin: 0 0 22px;
+    box-shadow: 4px 5px 0 rgba(43,38,34,.18); }
+  .panel figure { margin: 0; position: relative; background: #ddd; border-right: 3px solid var(--ink); }
+  .panel img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; }
+  .num { position: absolute; top: 10px; left: 10px; background: var(--ink); color: #fff;
+    font-weight: 700; font-size: 14px; border-radius: 999px; padding: 2px 10px; }
+  .missing { display: flex; align-items: center; justify-content: center; aspect-ratio: 3/2; color: var(--muted); font-size: 14px; padding: 16px; text-align: center; }
+  .text { padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .nar { background: #fff4d6; border: 2px solid #e3c98a; border-radius: 6px; padding: 7px 11px; font-style: italic; }
+  .say { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 7px 12px 8px; }
+  .say b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .say.mina b { color: var(--mina); } .say.theo b { color: var(--theo); }
+  .say.max b, .say.man b { color: var(--max); } .say.park b { color: var(--park); }
+  .say.right { margin-left: 22px; } .say.left { margin-right: 22px; }
+  mark { background: var(--word); color: var(--word-ink); border-radius: 4px; padding: 0 3px; font-weight: 700; cursor: help; }
+  .words { background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; padding: 18px 20px; margin: 8px 0 40px; }
+  .words h2 { margin: 0 0 10px; font-family: Georgia, serif; }
+  .words dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+  .words dt { font-weight: 700; } .words dd { margin: 0; color: var(--muted); }
+  .words dt span { font-weight: 400; color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .panel { grid-template-columns: 1fr; }
+    .panel figure { border-right: 0; border-bottom: 3px solid var(--ink); }
+    .words dl { grid-template-columns: 1fr; } .words dd { margin-bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Moon Sticker</h1>
+  <p class="sub">A comic with ten words · December 1</p>
+</header>
+<main id="comic"></main>
+<main><section class="words" id="words"><h2>Words in this story</h2><dl></dl></section></main>
+<script>
+const WORDS = {
+  celebrity: ["n.", "a well-known person; someone who is famous; fame"],
+  counsel: ["n.", "opinions or ideas given for a plan of action; a talk that leads to a decision"],
+  demonstrate: ["v.", "to clearly explain, show, or prove with examples, models or experiments"],
+  drowsy: ["adj.", "ready to fall asleep, sleepy"],
+  essential: ["adj.", "of the highest importance, necessary"],
+  hardship: ["n.", "something that causes suffering or difficulty; a condition that is hard to bear"],
+  haul: ["v.", "to move by pulling, dragging, or carting, sometimes in a vehicle"],
+  humble: ["adj.", "low in rank or position; plain, not proud or grand"],
+  pledge: ["n.", "something, such as money, that is promised for a good cause"],
+  sincere: ["adj.", "without pretending; with honesty and real feeling"]
+};
+const FORMS = { hardship:"hardship", celebrity:"celebrity", haul:"haul", hauled:"haul", humble:"humble",
+  counsel:"counsel", essential:"essential", demonstrated:"demonstrate", pledges:"pledge", pledge:"pledge",
+  sincere:"sincere", drowsy:"drowsy" };
+
+// [kind, speaker, text]  kind: n = narration, s = speech
+const PANELS = [
+  [["n","","After the big snowstorm, the heater at Paws Place broke."],
+   ["s","Ms. Park","The puppies are shivering. This winter is a real hardship for them."],
+   ["s","Mina","We'll help. We'll get you a new heater!"]],
+  [["s","Theo","Look! Max Moon is singing in town tonight!"],
+   ["s","Theo","He's a big celebrity. If he helps us, everyone will give money."],
+   ["s","Mina","A celebrity won't talk to two kids."]],
+  [["n","","They made hot cocoa to sell. But the wagon was heavy, and the hill was steep."],
+   ["s","Theo","It won't move!"],
+   ["s","Man","Let me help you haul it."],
+   ["s","Theo","Cool sticker! Do you play music?"],
+   ["s","Man","A little. I'm nobody special."],
+   ["n","","His coat was old and patched. He was humble and quiet."]],
+  [["n","","Theo wrote a letter to Max Moon."],
+   ["s","Theo","“You are the GREATEST singer in the WHOLE universe!”"],
+   ["s","Man","May I give you some counsel? Don't just say nice words. Tell him what you really saw."],
+   ["n","","Mina picked up her pencil."]],
+  [["n","","Nobody bought cocoa. So Mina showed people the problem."],
+   ["s","Mina","This is the puppies' water bowl."],
+   ["n","","She turned it upside down. The ice did not fall out."],
+   ["s","Mina","It froze! A heater is essential."],
+   ["n","","The bowl demonstrated the problem better than any sign. People began to write pledges."]],
+  [["s","Theo","Sixty-two dollars in pledges. A heater costs three hundred."],
+   ["s","Mina","You play music too. Could you give my note to Max Moon?"],
+   ["s","Man","I think I can."]],
+  [["n","","That night, Max Moon walked onto the stage. He took off a gray hat."],
+   ["s","Mina","The cocoa man!"],
+   ["s","Theo","HE hauled our wagon?!"]],
+  [["s","Max","Two kids gave me this today."],
+   ["s","Max","“Dear Max Moon, the puppies' water froze. We don't need a celebrity. We need a heater. — Mina”"],
+   ["s","Max","That's the most sincere letter I ever got. So here is my pledge: a new heater for Paws Place!"]],
+  [["n","","The next morning, Paws Place was warm at last. The water in the bowl was water again."],
+   ["n","","Biscuit was so drowsy that his eyes kept closing."],
+   ["s","Theo","Next time, I'll write a sincere letter too."],
+   ["s","Max","And next time, I'll haul the cocoa."],
+   ["s","Mina","Shh. Biscuit is sleeping."]]
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const re = new RegExp("\\b(" + Object.keys(FORMS).join("|") + ")\\b", "gi");
+const hi = s => esc(s).replace(re, m => {
+  const base = FORMS[m.toLowerCase()];
+  return `<mark title="${esc(base + " (" + WORDS[base][0] + ") " + WORDS[base][1])}">${m}</mark>`;
+});
+const cls = { "Mina":"mina left", "Theo":"theo right", "Man":"man left", "Max":"max left", "Ms. Park":"park right" };
+
+const comic = document.getElementById("comic");
+PANELS.forEach((lines, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  const sec = document.createElement("section");
+  sec.className = "panel";
+  sec.innerHTML = `<figure><span class="num">${i + 1}</span>
+      <img src="panels/scene-${n}.jpg" alt="Panel ${i + 1}" loading="lazy"></figure>
+    <div class="text">${lines.map(([k, who, t]) => k === "n"
+      ? `<p class="nar">${hi(t)}</p>`
+      : `<p class="say ${cls[who] || ""}"><b>${esc(who)}</b>${hi(t)}</p>`).join("")}</div>`;
+  const img = sec.querySelector("img");
+  img.addEventListener("error", () => {
+    img.parentNode.innerHTML = `<span class="num">${i + 1}</span><div class="missing">Picture ${i + 1} is not available.</div>`;
+  });
+  comic.appendChild(sec);
+});
+
+const dl = document.querySelector("#words dl");
+Object.entries(WORDS).forEach(([w, [pos, def]]) => {
+  dl.insertAdjacentHTML("beforeend", `<dt>${w} <span>${pos}</span></dt><dd>${esc(def)}</dd>`);
+});
+</script>
+</body>
+</html>
